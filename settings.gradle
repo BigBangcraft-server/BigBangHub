@@ -12,3 +12,4 @@ plugins {
 
 rootProject.name = 'BigBangHub'
 include 'bigbanghub-api', 'bigbanghub-common', 'bigbanghub-paper', 'bigbanghub-velocity'
+include 'bigmoncraft-access'

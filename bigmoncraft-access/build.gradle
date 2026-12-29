@@ -1,0 +1,7 @@
+version = '1.0.0'
+dependencies {
+    compileOnly "com.velocitypowered:velocity-api:4.3.1"
+    testImplementation "com.velocitypowered:velocity-api:4.3.1"
+    testImplementation "org.junit.jupiter:junit-jupiter:${rootProject.junitVersion}"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:${rootProject.junitPlatformVersion}"
+}

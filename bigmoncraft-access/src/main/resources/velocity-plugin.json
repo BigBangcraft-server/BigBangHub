@@ -1,0 +1,7 @@
+{
+  "id": "bigmoncraft-access",
+  "name": "BigMonCraft Access",
+  "version": "1.0.0",
+  "authors": ["BigBangCraft"],
+  "main": "com.bigbangcraft.access.BigMonAccess"
+}

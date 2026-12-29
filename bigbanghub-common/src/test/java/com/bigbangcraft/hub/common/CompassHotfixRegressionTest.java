@@ -20,6 +20,16 @@ class CompassHotfixRegressionTest {
     }
 
     @Test
+    void compassSelectionMustRemainAvailableWithInventoryProtection() throws Exception {
+        String src = readPaperListener();
+        assertFalse(src.contains("PlayerItemHeldEvent"),
+                "Selecting a hotbar slot does not move an inventory item");
+        assertTrue(src.contains("onSwap(PlayerSwapHandItemsEvent"));
+        assertTrue(src.contains("onDrop(PlayerDropItemEvent"));
+        assertTrue(src.contains("onInventoryDrag(InventoryDragEvent"));
+    }
+
+    @Test
     void compassHandlerMustNotUseIgnoreCancelledTrue() throws Exception {
         String src = readPaperListener();
         // Find all occurrences of onCompass and check its annotation

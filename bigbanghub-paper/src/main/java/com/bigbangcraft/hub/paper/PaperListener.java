@@ -38,7 +38,6 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -210,9 +209,6 @@ final class PaperListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onSwap(PlayerSwapHandItemsEvent event) { if (!bypassInventory(event.getPlayer()) && plugin.configSnapshot().inventory().preventMove()) event.setCancelled(true); }
-
-    @EventHandler(ignoreCancelled = true)
-    public void onHeld(PlayerItemHeldEvent event) { if (!bypassInventory(event.getPlayer()) && plugin.menu().isLobbyItem(event.getPlayer().getInventory().getItem(event.getNewSlot())) && plugin.configSnapshot().inventory().preventMove()) event.setCancelled(true); }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) { plugin.queues().leave(event.getPlayer().getUniqueId()); }

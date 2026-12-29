@@ -55,7 +55,7 @@ class CompassHotfixRegressionTest {
     }
 
     @Test
-    void velocityAliasesMustContainQueueAliasesWithoutCampominado() throws Exception {
+    void velocityMustLeaveMinigameCommandsToBackends() throws Exception {
         Path[] candidates = new Path[]{
                 Path.of("bigbanghub-velocity/src/main/resources/config.yml"),
                 Path.of("../bigbanghub-velocity/src/main/resources/config.yml"),
@@ -65,8 +65,8 @@ class CompassHotfixRegressionTest {
         for (Path p : candidates) if (Files.exists(p)) { cfg = p; break; }
         if (cfg == null) throw new IllegalStateException("velocity config not found");
         String src = Files.readString(cfg);
-        assertTrue(src.contains("bedwars: bedwars"), "Velocity bundled config must contain bedwars alias");
-        assertTrue(src.contains("hg: hg"), "Velocity bundled config must contain hg alias");
+        assertFalse(src.contains("bedwars: bedwars"), "MBedwars owns /bedwars on its backend");
+        assertFalse(src.contains("hg: hg"), "BigBangHungerGames owns /hg on its backend");
         assertFalse(src.contains("campominado: campominado"),
                 "campominado alias must stay out: BigBangMinefield owns /campominado on its backend");
     }
